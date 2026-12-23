@@ -1,0 +1,130 @@
+// Quiz question bank: 10 questions per level.
+// Format: [question, CORRECT answer, wrong, wrong, wrong, explanation]
+// The answers are shuffled before they are sent to the player.
+const BANK = {
+  // LEVEL 1 - BYTE FOREST: basic computer concepts
+  1: [
+    ['What is a computer?', 'A machine that follows instructions to process data', 'A machine that can only play games and show videos', 'A box that stores electricity for the whole house', 'A type of television with a very big screen',
+      'A computer takes in data, follows instructions to work on it, and gives you a result.'],
+    ['What is hardware?', 'The parts of a computer you can touch', 'The games and apps on a computer', 'The websites you visit every day', 'The files saved in your folders',
+      'Hardware is physical: the keyboard, screen and chips are all things you can touch.'],
+    ['What is software?', 'Programs that tell the computer what to do', 'The soft cushion under a laptop', 'The cables behind the computer', 'The glass part of the screen',
+      'Software is a set of instructions. Games, browsers and apps are all software.'],
+    ['Which of these is an INPUT device?', 'Keyboard', 'Speaker', 'Printer', 'Projector',
+      'A keyboard sends your key presses INTO the computer, so it is an input device.'],
+    ['Which of these is an OUTPUT device?', 'Monitor', 'Mouse', 'Microphone', 'Keyboard',
+      'A monitor shows information coming OUT of the computer.'],
+    ['Which of these is software?', 'A web browser', 'A USB cable', 'A computer mouse', 'A webcam',
+      'A web browser is a program. The others are hardware that you can hold.'],
+    ['What does an operating system do?', 'It manages the computer and runs apps', 'It cleans dust out of the computer', 'It makes the computer lighter to carry', 'It prints pages without a printer',
+      'Windows, macOS, Linux and Android are operating systems. They manage hardware and run apps.'],
+    ['What does a microphone do?', 'Sends sound into the computer', 'Plays music out loud for you', 'Shows pictures on the screen', 'Prints documents on paper',
+      'A microphone is an input device. It captures sound and sends it into the computer.'],
+    ['What is the smallest unit of computer data?', 'A bit', 'A file', 'A folder', 'A byte',
+      'A bit is a single 0 or 1. Eight bits together make one byte.'],
+    ['What is the correct order when a computer works?', 'Input, process, output', 'Output, input, process', 'Process, output, input', 'Output, process, input',
+      'First data goes in, then the computer works on it, then the result comes out.'],
+  ],
+  // LEVEL 2 - HARDWARE CITY: computer parts
+  2: [
+    ['Which part is called the "brain" of the computer?', 'CPU', 'Monitor', 'Mouse', 'Power cable',
+      'The CPU (Central Processing Unit) carries out the instructions of every program.'],
+    ['What does RAM do?', 'Holds data the computer is using right now', 'Keeps files safe for many years', 'Connects the computer to the internet', 'Cools the computer with air',
+      'RAM is fast, short-term memory for the programs that are open now.'],
+    ['What happens to data in RAM when the power goes off?', 'It is lost', 'It is printed', 'It is sent by email', 'It is doubled',
+      'RAM needs power to remember. That is why you should save your work to storage.'],
+    ['Which part keeps your files after you turn off the computer?', 'Storage drive', 'RAM', 'CPU', 'Monitor',
+      'Storage drives such as SSDs and hard disks keep data even without power.'],
+    ['What does the motherboard do?', 'Connects all the computer parts together', 'Shows pictures and videos to the user', 'Stores photos when the power is off', 'Types letters and numbers on the screen',
+      'The motherboard is the main circuit board. The CPU, RAM and other parts all connect to it.'],
+    ['Which device do you use to point and click?', 'Mouse', 'Monitor', 'Speaker', 'Printer',
+      'Moving the mouse moves the pointer, and its buttons let you click.'],
+    ['Which part shows you text, pictures and video?', 'Monitor', 'Keyboard', 'RAM', 'Motherboard',
+      'The monitor is an output device that displays what the computer is doing.'],
+    ['Which storage type is usually faster?', 'SSD', 'Hard disk drive', 'DVD disc', 'Floppy disk',
+      'An SSD has no moving parts, so it can read and write data much faster.'],
+    ['Why does a computer have a fan?', 'To keep the parts cool', 'To make the internet faster', 'To clean the keyboard', 'To charge the battery',
+      'Parts like the CPU get hot when they work. A fan moves the heat away.'],
+    ['Your computer is slow with many apps open. What may help?', 'Adding more RAM', 'Buying a bigger mouse', 'Using a longer power cable', 'Turning up the speakers',
+      'Every open app uses RAM. More RAM gives apps more room to work.'],
+  ],
+  // LEVEL 3 - NETWORK KINGDOM: basic networking
+  3: [
+    ['What is a computer network?', 'Devices connected so they can share data', 'One computer with a very large screen', 'A list of all the games on a computer', 'A program that is used to draw pictures',
+      'When two or more devices are connected and can share data, they form a network.'],
+    ['What is an IP address?', 'A number that identifies a device on a network', 'The street address of a computer shop', 'A secret password for your email', 'The name of a web browser',
+      'Like a home address for mail, an IP address tells the network where to send data.'],
+    ['What does a router do?', 'Sends data between networks', 'Prints paper copies', 'Stores your photos', 'Cools down the CPU',
+      'A router picks a path for data, such as between your home network and the internet.'],
+    ['What does LAN stand for?', 'Local Area Network', 'Large Animal Network', 'Long Access Number', 'Light Audio Node',
+      'A LAN (Local Area Network) covers a small place, like a home, school or office.'],
+    ['Which network covers a very large area, like countries?', 'WAN', 'LAN', 'USB', 'RAM',
+      'A WAN (Wide Area Network) joins networks that are far apart. The internet is the biggest one.'],
+    ['What does a server do?', 'Provides data or services to other devices', 'Protects a computer from falling down', 'Makes the keyboard light up at night', 'Changes paper into digital money',
+      'When you open a website, a server sends the page to your device.'],
+    ['What is a data packet?', 'A small piece of data sent over a network', 'A plastic bag for storing cables', 'A folder that holds only pictures', 'A box that a new computer comes in',
+      'Big messages are split into small packets, sent separately, then joined again.'],
+    ['Which one connects devices without a cable?', 'Wi-Fi', 'Ethernet cable', 'Power cord', 'HDMI cable',
+      'Wi-Fi uses radio waves, so your device can join a network without a wire.'],
+    ['The computers in one school lab are connected. What is this?', 'A LAN', 'A WAN', 'A CPU', 'A virus',
+      'One room or building is a small area, so it is a Local Area Network.'],
+    ['What does DNS do for you?', 'Turns website names into IP addresses', 'Blocks all sound from a website', 'Makes your monitor brighter', 'Deletes old emails every day',
+      'You type a name that is easy to remember, and DNS finds the matching IP address.'],
+  ],
+  // LEVEL 4 - CYBERSECURITY DUNGEON: online safety
+  4: [
+    ['What is malware?', 'Software made to harm devices or steal data', 'A computer part that is broken inside', 'A strong password with many symbols', 'A program that helps you type faster',
+      'Malware means "malicious software". Viruses, worms and ransomware are examples.'],
+    ['What is phishing?', 'A fake message that tricks you into giving secrets', 'A fun game about catching fish in a lake', 'A tool that makes your internet connection fast', 'A safe way to share passwords with friends',
+      'Phishing messages pretend to be from someone you trust to steal your information.'],
+    ['Which password is the strongest?', 'Purple7!Tiger_Moon', '123456', 'password', 'qwerty',
+      'Long passwords that mix words, numbers and symbols are much harder to guess.'],
+    ['What does antivirus software do?', 'Finds and removes harmful programs', 'Makes your screen bigger', 'Gives you free games', 'Writes your homework',
+      'Antivirus software scans your files and helps block or remove malware.'],
+    ['What does a firewall do?', 'Checks network traffic and blocks unsafe data', 'Stops your computer from catching real fire', 'Heats the room when the weather is cold', 'Saves a copy of every photo you take',
+      'A firewall works like a guard. It decides which network traffic may pass.'],
+    ['A stranger online asks for your home address. What should you do?', 'Do not share it and tell a trusted adult', 'Send it if they seem to be friendly', 'Share it, but ask for theirs first', 'Post it so that everyone can see it',
+      'Keep personal information private, and ask a trusted adult for help.'],
+    ['An email says "You won! Click now!" What is the safest action?', 'Do not click, and delete or report it', 'Click fast before the prize is gone', 'Reply to it with your password', 'Forward it to all of your friends',
+      'Surprise prizes that rush you are a common phishing trick.'],
+    ['Who should know your password?', 'Only you, or a parent if you are young', 'All of your closest classmates', 'Anyone who asks you politely', 'Every player in your online game',
+      'A password is like a house key. Real companies and friends do not need it.'],
+    ['Why should you install software updates?', 'They fix security problems', 'They make the computer heavier', 'They delete all your files', 'They turn off the internet',
+      'Updates repair weak spots that attackers could use to get in.'],
+    ['What is two-factor authentication?', 'A second check after your password', 'Two people sharing one account', 'Typing the same password twice', 'Using two monitors at one time',
+      'It asks for something extra, like a code on your phone, so a stolen password is not enough.'],
+  ],
+  // LEVEL 5 - CODE MASTER REALM: programming basics
+  5: [
+    ['What is a variable?', 'A named place that stores a value', 'A mistake that stops a program', 'A screen that shows the results', 'A cable that connects two computers',
+      'A variable is like a labelled box. For example, score = 10 stores 10 in "score".'],
+    ['Which data type is best for the text "Hello"?', 'String', 'Integer', 'Boolean', 'Decimal',
+      'A string stores text. In most languages it is written inside quotation marks.'],
+    ['Which values can a Boolean have?', 'True or false', 'Any whole number', 'Any word or letter', 'Red, green or blue',
+      'A Boolean has only two values: true or false. It is useful for yes/no questions.'],
+    ['What does an IF statement do?', 'Runs code only when a condition is true', 'Repeats the same code forever', 'Gives a program a new name', 'Deletes every variable in the code',
+      'An IF statement lets a program choose: if it is raining, then take an umbrella.'],
+    ['What does a loop do?', 'Repeats a block of code', 'Stops the computer', 'Names a variable', 'Draws a circle',
+      'Loops save work. Instead of writing code 100 times, you tell it to repeat.'],
+    ['What is a function?', 'A reusable block of code that does a task', 'A number that can never be changed', 'A button on the side of the keyboard', 'A game that is made without any code',
+      'You write a function once, then call it by name whenever you need it.'],
+    ['x = 5, then x = x + 2. What is x now?', '7', '5', '52', '2',
+      'The computer works out 5 + 2 first, then stores the answer, 7, back in x.'],
+    ['A loop prints "Hi" 3 times. What do you see?', 'Hi Hi Hi', 'Hi 3', 'Hi', '3 3 3',
+      'The code inside the loop runs once each time, so "Hi" appears three times.'],
+    ['score = 80. IF score > 75 print "Pass" ELSE print "Retry". What prints?', 'Pass', 'Retry', '80', 'Pass Retry',
+      '80 is greater than 75, so the condition is true and the program prints "Pass".'],
+    ['What is a bug in a program?', 'A mistake that makes it work wrongly', 'An insect that lives in the keyboard', 'A secret level that is hard to find', 'A reward for finishing the program',
+      'A bug is an error in the code. Finding and fixing bugs is called debugging.'],
+  ],
+};
+
+const QUESTIONS = new Map();
+for (const [level, rows] of Object.entries(BANK)) {
+  rows.forEach(([question, answer, w1, w2, w3, explanation], i) => {
+    const id = `${level}-${i + 1}`;
+    QUESTIONS.set(id, { id, level: Number(level), question, answer, options: [answer, w1, w2, w3], explanation });
+  });
+}
+
+module.exports = { QUESTIONS };

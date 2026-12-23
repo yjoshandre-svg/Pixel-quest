@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pixel Quest: The Digital Adventure</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='4' y='2' width='8' height='12' fill='%23ffcf33'/%3E%3Crect x='2' y='4' width='12' height='8' fill='%23ffcf33'/%3E%3Crect x='7' y='5' width='2' height='6' fill='%23e8951a'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/press-start-2p-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-screen="menu">
+  <canvas id="bg" aria-hidden="true"></canvas>
+
+  <div class="audio-bar">
+    <button id="btn-sfx" class="btn small cyan" type="button">SFX: ON</button>
+    <button id="btn-music" class="btn small cyan" type="button">MUSIC: OFF</button>
+  </div>
+
+  <main id="app">
+
+    <!-- A. MAIN MENU -->
+    <section id="screen-menu" class="screen active">
+      <div class="title-block">
+        <div class="logo-row">
+          <canvas class="icon big bob" data-sprite="coin" aria-hidden="true"></canvas>
+          <h1 class="logo"><span>PIXEL</span> <span class="q">QUEST</span></h1>
+          <canvas class="icon big bob delay" data-sprite="playerA" aria-hidden="true"></canvas>
+        </div>
+        <p class="subtitle">THE DIGITAL ADVENTURE</p>
+        <p class="tagline">Explore. Collect. Learn. Conquer!</p>
+      </div>
+      <nav class="menu-buttons">
+        <button class="btn" data-goto="name" data-autofocus type="button">PLAY GAME</button>
+        <button class="btn alt" data-goto="map" type="button">WORLD MAP</button>
+        <button class="btn alt" data-goto="leaderboard" type="button">LEADERBOARD</button>
+        <button class="btn alt" data-goto="badges" type="button">BADGES</button>
+        <button class="btn alt" data-goto="howto" type="button">HOW TO PLAY</button>
+        <button class="btn alt" data-goto="credits" type="button">CREDITS</button>
+      </nav>
+    </section>
+
+    <!-- B. PLAYER NAME -->
+    <section id="screen-name" class="screen" inert>
+      <form id="name-form" class="panel" novalidate>
+        <h2>ENTER YOUR NAME</h2>
+        <p class="hint">1-12 characters: letters, numbers, spaces, - or _<br>Use the same name to load your saved progress.</p>
+        <input id="name-input" class="input" type="text" maxlength="12" autocomplete="off" spellcheck="false" placeholder="HERO" aria-label="Username" data-autofocus>
+        <p id="name-error" class="error" role="alert"></p>
+        <div class="btn-col">
+          <button type="submit" class="btn">START ADVENTURE</button>
+          <button type="button" class="btn alt" data-goto="menu">BACK</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- C. GAME -->
+    <section id="screen-game" class="screen" inert>
+      <div class="game-wrap">
+        <div class="hud">
+          <div class="hud-item"><span class="hud-label">LEVEL</span><span id="hud-level" class="hud-val">1</span></div>
+          <div class="hud-item"><span class="hud-label">SCORE</span><span id="hud-score" class="hud-val">0000</span></div>
+          <div class="hud-item"><span id="hud-item-label" class="hud-label">COINS</span><span id="hud-coins" class="hud-val">0/10</span></div>
+          <div class="hud-item" id="hud-time-box"><span class="hud-label">TIME</span><span id="hud-time" class="hud-val">60</span></div>
+          <div class="hud-item"><span class="hud-label">LIVES</span><span id="hud-lives" class="hearts"></span></div>
+          <div class="hud-item skill" title="Attack: SPACE"><span class="hud-label">SPACE</span><span class="skill-box"><i id="hud-attack"></i><canvas class="icon" data-sprite="sword" aria-hidden="true"></canvas></span></div>
+          <div class="hud-item skill" title="Dash: SHIFT"><span class="hud-label">SHIFT</span><span class="skill-box"><i id="hud-dash"></i><canvas class="icon" data-sprite="boot" aria-hidden="true"></canvas></span></div>
+          <div class="hud-item skill" title="Special ability: Q (choose with 1, 2, 3)"><span class="hud-label">Q</span><span class="skill-box"><i id="hud-skill"></i><canvas id="hud-skill-icon" class="icon" aria-hidden="true"></canvas></span></div>
+          <button id="btn-pause" class="btn small" type="button">PAUSE</button>
+        </div>
+        <p id="quest-line" class="quest-line"><b id="quest-label">QUEST</b><span id="quest-text"></span></p>
+        <div class="stage">
+          <canvas id="game-canvas"></canvas>
+          <div id="pause-overlay" class="overlay" hidden>
+            <h2>PAUSED</h2>
+            <ul id="pause-mission" class="mission-list two"></ul>
+            <div class="btn-col">
+              <button id="btn-resume" class="btn" type="button">RESUME</button>
+              <button id="btn-restart" class="btn alt" type="button">RESTART</button>
+              <button class="btn red" data-goto="map" type="button">QUIT TO MAP</button>
+            </div>
+          </div>
+          <!-- NPC dialogue -->
+          <div id="dialog" class="dialog" role="dialog" aria-labelledby="dialog-name" hidden>
+            <canvas id="dialog-portrait" class="portrait" aria-hidden="true"></canvas>
+            <div class="dialog-body">
+              <b id="dialog-name"></b>
+              <p id="dialog-text" aria-live="polite"></p>
+              <div class="btn-row">
+                <button id="dialog-next" class="btn small" type="button">CONTINUE</button>
+                <button id="dialog-no" class="btn small alt" type="button" hidden>NOT NOW</button>
+              </div>
+            </div>
+          </div>
+          <!-- Puzzles -->
+          <div id="puzzle" class="overlay puzzle" role="dialog" aria-labelledby="puzzle-title" hidden>
+            <h2 id="puzzle-title"></h2>
+            <p id="puzzle-task" class="subtitle"></p>
+            <p class="puzzle-clue"><b>CLUE</b> <span id="puzzle-clue"></span></p>
+            <div id="puzzle-board" class="puzzle-board"></div>
+            <p id="puzzle-feedback" class="puzzle-feedback" role="status"></p>
+            <button id="puzzle-close" class="btn small alt" type="button">LEAVE</button>
+          </div>
+        </div>
+        <aside id="mission-panel" class="mission-panel">
+          <div class="mission-head"><span class="hud-label">MISSION</span><span id="mission-count" class="hud-label"></span></div>
+          <h3 id="mission-title"></h3>
+          <div class="mission-progress"><i id="mission-bar"></i></div>
+          <ul id="mission-list" class="mission-list"></ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- MISSION COMPLETE -->
+    <section id="screen-mission" class="screen" inert>
+      <div class="panel wide">
+        <h2 class="big-title">MISSION COMPLETE!</h2>
+        <p id="mc-title" class="subtitle"></p>
+        <ul id="mc-list" class="mission-list two"></ul>
+        <div class="stats">
+          <span>ENEMIES DEFEATED</span><b id="mc-enemies">0</b>
+          <span>BONUS ITEMS</span><b id="mc-items">0</b>
+          <span>TIME BONUS</span><b id="mc-time">+0</b>
+          <span>MISSION SCORE</span><b id="mc-score" class="gold">0</b>
+        </div>
+        <p class="hint">One last step: pass the quiz to unlock the next world!</p>
+        <button id="mc-quiz" class="btn" data-autofocus type="button">TAKE THE QUIZ</button>
+      </div>
+    </section>
+
+    <!-- D. GAME OVER -->
+    <section id="screen-gameover" class="screen" inert>
+      <div class="panel">
+        <h2 class="big-title red">GAME OVER</h2>
+        <p id="go-reason" class="subtitle">OUT OF LIVES!</p>
+        <div class="stats">
+          <span>PLAYER</span><b id="go-name">-</b>
+          <span>FINAL SCORE</span><b id="go-score">0</b>
+          <span>ITEMS COLLECTED</span><b id="go-coins">0/10</b>
+        </div>
+        <p id="go-checkpoint" class="hint" hidden>Your mission progress is saved. Try again from your last step!</p>
+        <p id="go-status" class="save-status"></p>
+        <button id="go-retry" class="btn small" type="button" hidden>RETRY SAVE</button>
+        <div class="btn-col">
+          <button class="btn" data-again data-autofocus type="button">TRY AGAIN</button>
+          <button class="btn alt" data-goto="map" type="button">WORLD MAP</button>
+          <button class="btn alt" data-goto="menu" type="button">MAIN MENU</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORLD MAP -->
+    <section id="screen-map" class="screen" inert>
+      <div class="panel map-panel">
+        <h2>WORLD MAP</h2>
+        <div id="map-message" class="lb-msg" hidden>
+          <p id="map-message-text" role="status"></p>
+          <button id="map-retry" class="btn small" type="button" hidden>RETRY</button>
+          <button class="btn small alt" data-goto="menu" type="button">MAIN MENU</button>
+        </div>
+        <div id="map-content" class="map-content" hidden>
+          <div class="map-summary">
+            <span>PLAYER <b id="map-player"></b></span>
+            <span>PROGRESS <b id="map-progress"></b></span>
+            <span>STARS <b id="map-stars"></b></span>
+            <span>ITEMS <b id="map-coins"></b></span>
+            <span>SCORE <b id="map-score"></b></span>
+            <span>RANK <b id="map-rank"></b></span>
+          </div>
+          <div class="map-stage">
+            <canvas id="map-canvas" aria-hidden="true"></canvas>
+            <div id="map-nodes"></div>
+          </div>
+          <div class="map-info">
+            <div class="map-head"><h3 id="map-name"></h3><span id="map-status" class="map-status"></span></div>
+            <p><b>LEARN</b><span id="map-learn"></span></p>
+            <p><b>BOSS</b><span id="map-boss"></span></p>
+            <p><b>MISSION</b><span id="map-quest"></span></p>
+            <p><b>BEST</b><span id="map-best"></span></p>
+          </div>
+          <div class="btn-row">
+            <button id="map-play" class="btn small" type="button">PLAY LEVEL</button>
+            <button id="map-quiz" class="btn small cyan" type="button" hidden>TAKE QUIZ</button>
+            <button class="btn small alt" data-goto="name" type="button">CHANGE PLAYER</button>
+            <button class="btn small alt" data-goto="menu" type="button">MAIN MENU</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="screen-quiz" class="screen" inert>
+      <div class="panel quiz-panel">
+        <div class="quiz-head"><span id="quiz-world"></span><span id="quiz-progress"></span></div>
+        <h2 id="quiz-title">KNOWLEDGE CHECK</h2>
+        <p id="quiz-question" class="quiz-question"></p>
+        <div id="quiz-options" class="quiz-options"></div>
+        <div id="quiz-feedback" class="quiz-feedback" role="status"></div>
+        <div class="btn-row">
+          <button id="quiz-next" class="btn small" type="button" hidden>NEXT</button>
+          <button class="btn small alt" data-goto="map" type="button">WORLD MAP</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- E. LEVEL COMPLETE -->
+    <section id="screen-victory" class="screen" inert>
+      <div class="panel wide">
+        <h2 id="vic-title" class="big-title">LEVEL COMPLETE!</h2>
+        <p id="vic-world" class="subtitle"></p>
+        <div id="vic-stars" class="vic-stars"></div>
+        <div id="vic-goals" class="vic-goals"></div>
+        <div class="stats">
+          <span id="vic-coin-label">COINS COLLECTED</span><b id="vic-coins">0</b>
+          <span>ITEM POINTS</span><b id="vic-base">0</b>
+          <span>TIME + ACTION BONUS</span><b id="vic-bonus">+0</b>
+          <span>QUIZ RESULT</span><b id="vic-quiz">0/3</b>
+          <span>QUIZ BONUS</span><b id="vic-quiz-bonus">+0</b>
+          <span>EXPERIENCE</span><b id="vic-xp">+0 XP</b>
+          <span>FINAL SCORE</span><b id="vic-score" class="gold">0</b>
+        </div>
+        <div id="vic-badges" class="badge-row"></div>
+        <p id="vic-unlock" class="save-status ok"></p>
+        <div class="btn-row">
+          <button id="vic-next" class="btn small" data-autofocus type="button">NEXT LEVEL</button>
+          <button id="vic-replay" class="btn small alt" type="button">PLAY AGAIN</button>
+          <button class="btn small alt" data-goto="map" type="button">WORLD MAP</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINALE -->
+    <section id="screen-finale" class="screen" inert>
+      <canvas id="confetti" aria-hidden="true"></canvas>
+      <div class="panel wide finale">
+        <h2 class="big-title">CONGRATULATIONS!</h2>
+        <p class="subtitle">YOU SAVED THE DIGITAL UNIVERSE</p>
+        <div id="fin-worlds" class="fin-worlds"></div>
+        <div class="stats">
+          <span>PLAYER</span><b id="fin-name">-</b>
+          <span>RANK</span><b id="fin-rank">-</b>
+          <span>TOTAL SCORE</span><b id="fin-score" class="gold">0</b>
+          <span>EXPERIENCE</span><b id="fin-xp">0</b>
+          <span>STARS</span><b id="fin-stars">0/15</b>
+          <span>QUIZ ANSWERS CORRECT</span><b id="fin-quiz">0%</b>
+        </div>
+        <p class="hint" id="fin-badge-title"></p>
+        <div id="fin-badges" class="badge-row"></div>
+        <div class="btn-row">
+          <button class="btn small" data-goto="map" data-autofocus type="button">WORLD MAP</button>
+          <button class="btn small alt" data-goto="leaderboard" type="button">LEADERBOARD</button>
+          <button class="btn small alt" data-goto="menu" type="button">MAIN MENU</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- BADGES -->
+    <section id="screen-badges" class="screen" inert>
+      <div class="panel wide">
+        <h2>BADGES</h2>
+        <p id="badge-info" class="hint" role="status"></p>
+        <div id="badge-list" class="badge-list"></div>
+        <button class="btn small alt" data-goto="menu" data-autofocus type="button">MAIN MENU</button>
+      </div>
+    </section>
+
+    <!-- F. LEADERBOARD -->
+    <section id="screen-leaderboard" class="screen" inert>
+      <div class="panel wide">
+        <h2>TOP 10 HEROES</h2>
+        <div id="lb-body" class="lb-body"></div>
+        <button class="btn alt" data-goto="menu" data-autofocus type="button">MAIN MENU</button>
+      </div>
+    </section>
+
+    <!-- G. HOW TO PLAY -->
+    <section id="screen-howto" class="screen" inert>
+      <div class="panel wide">
+        <h2>HOW TO PLAY</h2>
+        <ul class="rules">
+          <li>Every world has its own <b>mission</b>. Talk to people, explore, solve puzzles and follow the mission list.</li>
+          <li>At the end waits a <b>boss</b>. Red areas are dangerous, so dodge them! Every boss has a <b>weakness</b>.</li>
+          <li>You have <b>3 lives</b>. If you lose, you continue from your last mission step.</li>
+          <li>Bonus items give <b>10 points</b> and an <b>IT fact</b>. Then pass the <b>quiz</b> to unlock the next world.</li>
+          <li>Get a new <b>special ability</b> (Q) for each of the first three worlds. Choose it with <b>1, 2, 3</b>.</li>
+        </ul>
+        <div class="controls">
+          <div><kbd>W</kbd><kbd>&uarr;</kbd><span>Move up</span></div>
+          <div><kbd>A</kbd><kbd>&larr;</kbd><span>Move left</span></div>
+          <div><kbd>S</kbd><kbd>&darr;</kbd><span>Move down</span></div>
+          <div><kbd>D</kbd><kbd>&rarr;</kbd><span>Move right</span></div>
+          <div><kbd>SPACE</kbd><span>Attack</span></div>
+          <div><kbd>SHIFT</kbd><span>Dash / dodge</span></div>
+          <div><kbd>E</kbd><span>Talk / use</span></div>
+          <div><kbd>Q</kbd><span>Special ability</span></div>
+          <div><kbd>P</kbd><kbd>ESC</kbd><span>Pause</span></div>
+        </div>
+        <button class="btn alt" data-goto="menu" data-autofocus type="button">MAIN MENU</button>
+      </div>
+    </section>
+
+    <!-- Credits -->
+    <section id="screen-credits" class="screen" inert>
+      <div class="panel wide">
+        <h2>CREDITS</h2>
+        <div class="stats credits">
+          <span>GAME DESIGN &amp; CODE</span><b>Josh</b>
+          <span>COURSE</span><b>IT 18 Final Project</b>
+          <span>PIXEL ART</span><b>Original, drawn in code</b>
+          <span>SOUND</span><b>Web Audio synth</b>
+          <span>FONT</span><b>Press Start 2P (OFL)</b>
+          <span>TECH</span><b>Canvas, Node, Express, SQLite</b>
+        </div>
+        <button class="btn alt" data-goto="menu" data-autofocus type="button">MAIN MENU</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

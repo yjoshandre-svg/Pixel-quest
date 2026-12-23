@@ -1,0 +1,19 @@
+{
+  "name": "pixel-quest",
+  "version": "2.0.0",
+  "description": "Pixel Quest - The Digital Adventure: an educational 2D pixel-art game (Canvas + Node.js + Express + SQLite)",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "test": "node --test tests/api.test.js tests/logic.test.js tests/progress.test.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}
